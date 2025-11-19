@@ -1,0 +1,20 @@
+<div class="d-flex mb-3 bg-primary justify-content-between">
+  <h2>THISAIRBNB</h2>
+  <%= link_to "Add a Flat", root_path ,class: "btn btn-danger"%>
+</div>
+
+<div class="container d-flex flex-row flex-wrap gap-4">
+<% @flats.each do |flat| %>
+
+  <div id="<%= dom_id flat %>" class="card mb-3 p-2 d-flex justify-content-center" style="width: 18rem;">
+    <h4 class="card-title"><%= flat.name %></h4>
+    <h5><%= flat.address %></h5>
+  <div class="card-body">
+    <p class="card-text"><%= flat.description %><</p>
+    <div>
+       <p><%= flat.price_per_night %>  </p>
+     <p><%= flat.number_of_guests %>  </p>
+    </div></div>
+</div>
+<% end %>
+</div>

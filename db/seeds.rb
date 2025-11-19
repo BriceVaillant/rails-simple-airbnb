@@ -1,9 +1,20 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+
+puts "Cleaning database..."
+Flat.destroy_all
+
+
+puts "Creating flats..."
+10.times do
+
+  p Flat.create!(
+    name: Faker::Restaurant.name,
+    address: Faker::Address.full_address,
+    description: Faker::Markdown.emphasis,
+    price_per_night: Faker::Number.within(range: 20..200),
+    number_of_guests: Faker::Number.within(range: 1..7)
+  )
+
+end
+
+# 3. Display a message 🎉
+puts "Finished! Created #{Flat.count} flats."
